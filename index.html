@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guías Paracaidistas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+<h1>Guías Paracaidistas</h1>
+<p>Cálculo de Deriva y Punto de Lanzamiento</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>Modo</h2>
+<select id="modo" disabled>
+<option value="alumno">Alumno</option>
+<option value="instructor">Instructor</option>
+</select>
+<button onclick="solicitarClave()">Desbloquear Instructor</button>
+<div id="instructorActivo"></div>
+</section>
+
+<section class="card">
+<h2>Punto de Impacto (GMS)</h2>
+
+<label>Latitud</label>
+<div class="row">
+<input id="latG" placeholder="°">
+<input id="latM" placeholder="'">
+<input id="latS" placeholder='"'>
+<select id="latH"><option>S</option><option>N</option></select>
+</div>
+
+<label>Longitud</label>
+<div class="row">
+<input id="lonG" placeholder="°">
+<input id="lonM" placeholder="'">
+<input id="lonS" placeholder='"'>
+<select id="lonH"><option>O</option><option>E</option></select>
+</div>
+</section>
+
+<section class="card">
+<h2>Datos Operativos</h2>
+
+<label>Rumbo del avión (°)</label>
+<input id="rumboAvion" type="number">
+
+<label>Rumbo del viento (desde donde viene) °</label>
+<input id="rumboViento" type="number">
+
+<label>Tipo de lanzamiento</label>
+<select id="tipo">
+<option value="personal">Personal</option>
+<option value="carga">Carga Pesada</option>
+<option value="sec">SEC</option>
+</select>
+
+<label>Constante K</label>
+<select id="k">
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="1.5">1.5</option>
+</select>
+
+<label>Altura (pies)</label>
+<input id="altura" type="number">
+
+<label>Viento (Kts)</label>
+<input id="viento" type="number">
+
+<button onclick="calcular()">Calcular</button>
+</section>
+
+<section class="card">
+<h2>Resultados</h2>
+<div id="resultado"></div>
+</section>
+
+<section class="card">
+<h2>Mapa</h2>
+<div id="map"></div>
+</section>
+
+<section class="card">
+<h2>Historial</h2>
+<div id="historial"></div>
+<button onclick="exportarPDF()">Exportar PDF</button>
+<button class="btn-borrar" onclick="borrarHistorial()">Borrar historial</button>
+</section>
+
+<section class="card admin" id="adminPanel" style="display:none;">
+<h2>Administrador de Instructores</h2>
+
+<label>Nombre</label>
+<input id="nuevoNombre">
+
+<label>Clave</label>
+<input id="nuevaClave" type="password">
+
+<button onclick="agregarInstructor()">Agregar Instructor</button>
+
+<h3>Instructores Activos</h3>
+<div id="listaInstructores"></div>
+
+<button class="btn-borrar" onclick="cerrarAdmin()">Cerrar</button>
+</section>
+
+</main>
+
+<button class="admin-btn" onclick="abrirAdmin()">Administrar Instructores</button>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>

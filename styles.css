@@ -1,0 +1,80 @@
+body {
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f172a;
+color:#e5e7eb;
+}
+
+header {
+text-align:center;
+padding:15px;
+background:#020617;
+box-shadow:0 5px 20px rgba(0,0,0,0.6);
+}
+
+.container {
+padding:10px;
+max-width:900px;
+margin:auto;
+}
+
+.card {
+background:linear-gradient(145deg,#1e293b,#020617);
+padding:15px;
+margin-bottom:15px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.row {
+display:flex;
+gap:5px;
+}
+
+input, select, button {
+width:100%;
+padding:8px;
+margin-top:5px;
+border-radius:8px;
+border:none;
+}
+
+button {
+background:#2563eb;
+color:white;
+font-weight:bold;
+margin-top:10px;
+}
+
+.btn-borrar {
+background:#b91c1c;
+}
+
+#map {
+height:300px;
+border-radius:12px;
+margin-top:10px;
+}
+
+.hist-item {
+background:#020617;
+padding:8px;
+border-radius:8px;
+margin-bottom:6px;
+font-size:0.85rem;
+}
+
+.admin {
+border:2px solid #38bdf8;
+}
+
+.admin-btn {
+position:fixed;
+bottom:15px;
+right:15px;
+background:#7c2d12;
+padding:12px;
+border-radius:50%;
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
